@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Booksky</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h1>Booksky</h1>
+</div>
+
+<div class="container" id="container">
+
+    <div class="book-container">
+        <h2>Rich Dad Poor Dad</h2>
+        <h4>Robert</h4>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        <button onclick="deleteBook(event)">Delete</button>
+    </div>
+
+</div>
+
+<!-- Popup -->
+<div class="overlay"></div>
+
+<div class="popup-box">
+    <h2>Add Book</h2>
+
+    <form>
+        <input type="text" placeholder="Book Title" id="book-title-input">
+        <input type="text" placeholder="Book Author" id="book-author-input">
+        <textarea placeholder="Short Description" id="book-desc-input"></textarea>
+
+        <button id="add-book">ADD</button>
+        <button id="cancel-popup">CANCEL</button>
+    </form>
+</div>
+
+<button class="add-button" id="add-popup-button">+</button>
+
+<script src="script.js"></script>
+
+</body>
+<script>
+var overlay = document.querySelector(".overlay")
+var popupbox = document.querySelector(".popup-box")
+var addpopupbutton = document.getElementById("add-popup-button")
+
+addpopupbutton.addEventListener("click",function(){
+    overlay.style.display="block"
+    popupbox.style.display="block"
+})
+
+var cancelpopup = document.getElementById("cancel-popup")
+
+cancelpopup.addEventListener("click",function(event){
+    event.preventDefault()
+    overlay.style.display="none"
+    popupbox.style.display="none"
+})
+
+var container = document.getElementById("container")
+var addbook = document.getElementById("add-book")
+
+var booktitleinput = document.getElementById("book-title-input")
+var bookauthorinput = document.getElementById("book-author-input")
+var bookdescinput = document.getElementById("book-desc-input")
+
+addbook.addEventListener("click",function(event){
+
+    event.preventDefault()
+
+    var div = document.createElement("div")
+    div.setAttribute("class","book-container")
+
+    div.innerHTML = `
+        <h2>${booktitleinput.value}</h2>
+        <h4>${bookauthorinput.value}</h4>
+        <p>${bookdescinput.value}</p>
+        <button onclick="deleteBook(event)">Delete</button>
+    `
+
+    container.append(div)
+
+    overlay.style.display="none"
+    popupbox.style.display="none"
+})
+
+function deleteBook(event){
+    event.target.parentElement.remove()
+}
+</script>
+</html>
